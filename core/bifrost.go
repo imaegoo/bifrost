@@ -6606,6 +6606,20 @@ func (bifrost *Bifrost) handleStreamRequest(ctx *schemas.BifrostContext, req *sc
 	return nil, &exhaustedErr
 }
 
+// applyProviderPreHookSignals publishes the serving provider's flags that a plugin
+// must read in its PreLLMHook. These pre-hooks run inside tryRequest/tryStreamRequest,
+// BEFORE the request reaches the provider's requestWorker, so signals that are only
+// written per attempt in the worker (raw capture, proxy) are too late for them.
+// Written on every attempt so a fallback to another provider never inherits the
+// previous one's value.
+func (bifrost *Bifrost) applyProviderPreHookSignals(ctx *schemas.BifrostContext, provider schemas.ModelProvider) {
+	if cfg, err := bifrost.account.GetConfigForProvider(provider); err == nil && cfg != nil {
+		ctx.SetValue(schemas.BifrostContextKeyRelocateSystemToUser, cfg.RelocateSystemToUser)
+		return
+	}
+	ctx.SetValue(schemas.BifrostContextKeyRelocateSystemToUser, false)
+}
+
 // tryRequest is a generic function that handles common request processing logic
 // It consolidates queue setup, plugin pipeline execution, enqueue logic, and response handling
 func (bifrost *Bifrost) tryRequest(ctx *schemas.BifrostContext, req *schemas.BifrostRequest, deliveryAbandoned *bool) (*schemas.BifrostResponse, *schemas.BifrostError) {
@@ -6639,6 +6653,10 @@ func (bifrost *Bifrost) tryRequest(ctx *schemas.BifrostContext, req *schemas.Bif
 	// The streaming goroutine captures the context when it starts, so these values
 	// must be set before requestHandler() is called.
 	ctx.SetValue(schemas.BifrostContextKeyTracer, tracer)
+
+	// Publish the serving provider's per-request flags for plugins that run in
+	// pre-hook pipeline before the request is enqueued (see applyProviderPreHookSignals).
+	bifrost.applyProviderPreHookSignals(ctx, provider)
 
 	// "pipeline-pre" overhead phase: the LLM pre-hook pipeline glue (loop + pool
 	// around the per-plugin spans that nest inside it), previously part of the residual.
@@ -6910,6 +6928,9 @@ func (bifrost *Bifrost) tryStreamRequest(ctx *schemas.BifrostContext, req *schem
 	// The streaming goroutine captures the context when it starts, so these values
 	// must be set before requestHandler() is called.
 	ctx.SetValue(schemas.BifrostContextKeyTracer, tracer)
+
+	// Same pre-hook signals as tryRequest: the streaming path runs its own hook pipeline.
+	bifrost.applyProviderPreHookSignals(ctx, provider)
 
 	// Ensure traceID exists so the logging plugin can create a stream accumulator
 	// in PreLLMHook and accumulate chunks in PostLLMHook. For HTTP handler requests the
@@ -9935,7 +9956,9 @@ func (bifrost *Bifrost) handleProviderRequest(provider schemas.Provider, config 
 		if bifrostError != nil {
 			return nil, bifrostError
 		}
-		countTokensResponse, bifrostError := provider.CountTokens(req.Context, key, countTokensRequest)
+		// Every provider answers count_tokens locally: many upstreams have no counting
+		// endpoint (unsupported-operation errors or 404s), so the gateway never calls one.
+		countTokensResponse, bifrostError := providerUtils.CountTokensLocally(provider.GetProviderKey(), countTokensRequest)
 		if bifrostError != nil {
 			return nil, bifrostError
 		}

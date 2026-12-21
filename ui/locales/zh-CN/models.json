@@ -148,7 +148,9 @@
 			"rawMode": "应用范围",
 			"rawModeHelp": "选择上述原始请求/响应设置是应用于所有请求，还是仅应用于已到达提供商并失败的请求。",
 			"rawModeAll": "所有请求",
-			"rawModeErrorsOnly": "仅失败的请求"
+			"rawModeErrorsOnly": "仅失败的请求",
+			"relocateSystemToUser": "将系统提示词搬移到首条用户消息",
+			"relocateSystemToUserHelp": "把开头的 system/developer 消息用 <system-reminder> 标签包裹后合并进首条用户消息，适用于会拒绝第三方 Agent 系统提示词的供应商。工具定义不受影响。"
 		},
 		"openaiConfig": "OpenAI 配置",
 		"network": {

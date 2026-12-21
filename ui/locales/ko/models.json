@@ -148,7 +148,9 @@
 			"rawMode": "적용 대상",
 			"rawModeHelp": "위의 원시 요청/응답 설정을 모든 요청에 적용할지, 프로바이더에 도달한 뒤 실패한 요청에만 적용할지 선택합니다.",
 			"rawModeAll": "모든 요청",
-			"rawModeErrorsOnly": "실패한 요청만"
+			"rawModeErrorsOnly": "실패한 요청만",
+			"relocateSystemToUser": "시스템 프롬프트를 첫 사용자 메시지로 이동",
+			"relocateSystemToUserHelp": "처음의 system/developer 메시지를 <system-reminder> 태그로 감싸 첫 사용자 턴에 병합해요. 서드파티 에이전트의 시스템 프롬프트를 거부하는 공급자용이에요. 도구 정의는 변경되지 않아요."
 		},
 		"openaiConfig": "OpenAI 구성",
 		"network": {

@@ -42,6 +42,7 @@ export function DebuggingFormFragment({ provider }: DebuggingFormFragmentProps) 
 			send_back_raw_response: provider.send_back_raw_response ?? false,
 			store_raw_request_response: provider.store_raw_request_response ?? false,
 			raw_request_response_mode: provider.raw_request_response_mode ?? "all",
+			relocate_system_to_user: provider.relocate_system_to_user ?? false,
 		},
 	});
 	const sendBackRawRequest = form.watch("send_back_raw_request");
@@ -59,6 +60,7 @@ export function DebuggingFormFragment({ provider }: DebuggingFormFragmentProps) 
 			send_back_raw_response: provider.send_back_raw_response ?? false,
 			store_raw_request_response: provider.store_raw_request_response ?? false,
 			raw_request_response_mode: provider.raw_request_response_mode ?? "all",
+			relocate_system_to_user: provider.relocate_system_to_user ?? false,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [
@@ -67,6 +69,7 @@ export function DebuggingFormFragment({ provider }: DebuggingFormFragmentProps) 
 		provider.send_back_raw_response,
 		provider.store_raw_request_response,
 		provider.raw_request_response_mode,
+		provider.relocate_system_to_user,
 	]);
 
 	const onSubmit = (data: DebuggingFormSchema) => {
@@ -75,6 +78,7 @@ export function DebuggingFormFragment({ provider }: DebuggingFormFragmentProps) 
 			send_back_raw_response: data.send_back_raw_response,
 			store_raw_request_response: data.store_raw_request_response,
 			raw_request_response_mode: data.raw_request_response_mode,
+			relocate_system_to_user: data.relocate_system_to_user,
 		});
 		updateProvider(updatedProvider)
 			.unwrap()
@@ -265,6 +269,34 @@ export function DebuggingFormFragment({ provider }: DebuggingFormFragmentProps) 
 							)}
 						/>
 					)}
+
+					{/* Relocate System To User */}
+					<FormField
+						control={form.control}
+						name="relocate_system_to_user"
+						render={({ field }) => (
+							<FormItem>
+								<div className="flex items-center justify-between space-x-2">
+									<div className="space-y-0.5">
+										<FormLabel>{t("providers.debugging.relocateSystemToUser")}</FormLabel>
+										<p className="text-muted-foreground text-xs">{t("providers.debugging.relocateSystemToUserHelp")}</p>
+									</div>
+									<FormControl>
+										<Switch
+											size="md"
+											checked={field.value}
+											disabled={!hasUpdateProviderAccess}
+											onCheckedChange={(checked) => {
+												field.onChange(checked);
+												form.trigger("relocate_system_to_user");
+											}}
+										/>
+									</FormControl>
+								</div>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 				</div>
 
 				<div className="flex justify-end space-x-2">

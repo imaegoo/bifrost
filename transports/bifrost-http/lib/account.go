@@ -106,6 +106,7 @@ func (baseAccount *BaseAccount) GetConfigForProvider(providerKey schemas.ModelPr
 		providerConfig.ConcurrencyAndBufferSize = schemas.DefaultConcurrencyAndBufferSize
 	}
 	providerConfig.SendBackRawRequest = config.SendBackRawRequest
+	providerConfig.RelocateSystemToUser = config.RelocateSystemToUser
 	providerConfig.SendBackRawResponse = config.SendBackRawResponse
 	providerConfig.StoreRawRequestResponse = config.StoreRawRequestResponse
 	providerConfig.IgnoreProviderCost = config.IgnoreProviderCost

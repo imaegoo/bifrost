@@ -716,6 +716,7 @@ export interface ModelProviderConfig {
 	concurrency_and_buffer_size?: ConcurrencyAndBufferSize;
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
+	relocate_system_to_user?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;
@@ -751,6 +752,7 @@ export interface AddProviderRequest {
 	concurrency_and_buffer_size?: ConcurrencyAndBufferSize;
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
+	relocate_system_to_user?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;
@@ -770,6 +772,7 @@ export interface UpdateProviderRequest {
 	concurrency_and_buffer_size: ConcurrencyAndBufferSize;
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
+	relocate_system_to_user?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;

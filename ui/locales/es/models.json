@@ -148,7 +148,9 @@
 			"rawMode": "Aplicar a",
 			"rawModeHelp": "Elige si los ajustes de solicitud/respuesta sin procesar anteriores se aplican a todas las solicitudes o solo a las que llegaron al proveedor y fallaron.",
 			"rawModeAll": "Todas las solicitudes",
-			"rawModeErrorsOnly": "Solo solicitudes fallidas"
+			"rawModeErrorsOnly": "Solo solicitudes fallidas",
+			"relocateSystemToUser": "Mover los prompts del sistema al primer mensaje del usuario",
+			"relocateSystemToUserHelp": "Mueve los mensajes system/developer iniciales, envueltos en una etiqueta <system-reminder>, al primer turno del usuario. Para proveedores que rechazan prompts de sistema de agentes de terceros. Las definiciones de herramientas no cambian."
 		},
 		"openaiConfig": "Configuración OpenAI",
 		"network": {

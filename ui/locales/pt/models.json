@@ -148,7 +148,9 @@
 			"rawMode": "Aplicar a",
 			"rawModeHelp": "Escolha se as configurações de requisição/resposta brutas acima se aplicam a todas as requisições ou apenas às que chegaram ao provedor e falharam.",
 			"rawModeAll": "Todas as requisições",
-			"rawModeErrorsOnly": "Somente requisições com falha"
+			"rawModeErrorsOnly": "Somente requisições com falha",
+			"relocateSystemToUser": "Mover prompts do sistema para a primeira mensagem do usuário",
+			"relocateSystemToUserHelp": "Move as mensagens system/developer iniciais, envolvidas em uma tag <system-reminder>, para o primeiro turno do usuário. Para provedores que rejeitam prompts de sistema de agentes de terceiros. As definições de ferramentas não são alteradas."
 		},
 		"openaiConfig": "Configuração OpenAI",
 		"network": {

@@ -14,6 +14,7 @@ export const buildProviderUpdatePayload = (provider: ModelProvider, updates: Par
 		store_raw_request_response: updates.store_raw_request_response ?? provider.store_raw_request_response,
 		ignore_provider_cost: updates.ignore_provider_cost ?? provider.ignore_provider_cost,
 		raw_request_response_mode: updates.raw_request_response_mode ?? provider.raw_request_response_mode,
+		relocate_system_to_user: updates.relocate_system_to_user ?? provider.relocate_system_to_user,
 		custom_provider_config: updates.custom_provider_config ?? provider.custom_provider_config,
 		openai_config: updates.openai_config ?? provider.openai_config,
 		safeguards_classifier: "safeguards_classifier" in updates ? updates.safeguards_classifier : provider.safeguards_classifier,

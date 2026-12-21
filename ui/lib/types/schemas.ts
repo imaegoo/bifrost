@@ -1892,6 +1892,7 @@ export const debuggingFormSchema = z.object({
 	send_back_raw_response: z.boolean(),
 	store_raw_request_response: z.boolean(),
 	raw_request_response_mode: z.enum(["all", "errors_only"]),
+	relocate_system_to_user: z.boolean(),
 });
 
 export type DebuggingFormSchema = z.infer<typeof debuggingFormSchema>;

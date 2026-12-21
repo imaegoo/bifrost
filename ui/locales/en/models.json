@@ -148,7 +148,9 @@
 			"rawMode": "Apply To",
 			"rawModeHelp": "Choose whether the raw request/response settings above apply to every request or only to requests that reached the provider and failed.",
 			"rawModeAll": "All requests",
-			"rawModeErrorsOnly": "Failed requests only"
+			"rawModeErrorsOnly": "Failed requests only",
+			"relocateSystemToUser": "Relocate system prompts into first user message",
+			"relocateSystemToUserHelp": "Move leading system/developer messages, wrapped in a <system-reminder> tag, into the first user turn. For providers that reject third-party agent system prompts. Tool definitions are untouched."
 		},
 		"openaiConfig": "OpenAI Config",
 		"network": {

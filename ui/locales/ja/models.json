@@ -148,7 +148,9 @@
 			"rawMode": "適用対象",
 			"rawModeHelp": "上記の生のリクエスト/レスポンス設定を、すべてのリクエストに適用するか、プロバイダーに到達して失敗したリクエストのみに適用するかを選択します。",
 			"rawModeAll": "すべてのリクエスト",
-			"rawModeErrorsOnly": "失敗したリクエストのみ"
+			"rawModeErrorsOnly": "失敗したリクエストのみ",
+			"relocateSystemToUser": "システムプロンプトを最初のユーザーメッセージへ移動",
+			"relocateSystemToUserHelp": "先頭の system/developer メッセージを <system-reminder> タグで包んで最初のユーザーターンに統合します。サードパーティ製エージェントのシステムプロンプトを拒否するプロバイダー向け。ツール定義は変更されません。"
 		},
 		"openaiConfig": "OpenAI 設定",
 		"network": {

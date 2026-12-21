@@ -422,9 +422,9 @@ func (p *opencodeProvider) FileContent(_ *schemas.BifrostContext, _ []schemas.Ke
 	return nil, providerUtils.NewUnsupportedOperationError(schemas.FileContentRequest, p.GetProviderKey())
 }
 
-// CountTokens is not supported by Opencode.
-func (p *opencodeProvider) CountTokens(_ *schemas.BifrostContext, _ schemas.Key, _ *schemas.BifrostResponsesRequest) (*schemas.BifrostCountTokensResponse, *schemas.BifrostError) {
-	return nil, providerUtils.NewUnsupportedOperationError(schemas.CountTokensRequest, p.GetProviderKey())
+// CountTokens returns a locally computed token count; the gateway has no counting endpoint.
+func (p *opencodeProvider) CountTokens(_ *schemas.BifrostContext, _ schemas.Key, request *schemas.BifrostResponsesRequest) (*schemas.BifrostCountTokensResponse, *schemas.BifrostError) {
+	return providerUtils.CountTokensLocally(p.GetProviderKey(), request)
 }
 
 // ModelRetrieve is not supported by Opencode.

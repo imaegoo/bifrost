@@ -664,6 +664,7 @@ type ProviderConfig struct {
 	StoreRawRequestResponse bool                    `json:"store_raw_request_response"`          // Capture raw request/response for internal logging only; strip from API responses returned to clients (default: false)
 	RawRequestResponseMode  RawRequestResponseMode  `json:"raw_request_response_mode,omitempty"` // Which requests the raw toggles above apply to: "all" (default) or "errors_only"
 	IgnoreProviderCost      bool                    `json:"ignore_provider_cost"`                // Ignore provider-reported usage.cost and price the request from Bifrost's catalog and overrides (default: false)
+	RelocateSystemToUser    bool                    `json:"relocate_system_to_user"`             // Move leading system/developer messages into the first user turn for this provider (default: false)
 	CustomProviderConfig    *CustomProviderConfig   `json:"custom_provider_config,omitempty"`
 	OpenAIConfig            *OpenAIConfig           `json:"openai_config,omitempty"`
 	PromptCache             *PromptCacheConfig      `json:"prompt_cache,omitempty"`

@@ -148,7 +148,9 @@
 			"rawMode": "Applica a",
 			"rawModeHelp": "Scegli se le impostazioni di richiesta/risposta non elaborate qui sopra si applicano a tutte le richieste o solo a quelle che hanno raggiunto il provider e sono fallite.",
 			"rawModeAll": "Tutte le richieste",
-			"rawModeErrorsOnly": "Solo richieste non riuscite"
+			"rawModeErrorsOnly": "Solo richieste non riuscite",
+			"relocateSystemToUser": "Sposta i prompt di sistema nel primo messaggio utente",
+			"relocateSystemToUserHelp": "Sposta i messaggi system/developer iniziali, racchiusi in un tag <system-reminder>, nel primo turno utente. Per i provider che rifiutano i prompt di sistema di agenti di terze parti. Le definizioni degli strumenti non vengono modificate."
 		},
 		"openaiConfig": "Configurazione OpenAI",
 		"network": {

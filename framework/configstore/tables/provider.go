@@ -30,6 +30,7 @@ type TableProvider struct {
 	SendBackRawResponse      bool                          `json:"send_back_raw_response"`
 	StoreRawRequestResponse  bool                          `json:"store_raw_request_response"`
 	IgnoreProviderCost       bool                          `gorm:"default:false" json:"ignore_provider_cost"`
+	RelocateSystemToUser     bool                          `gorm:"default:false" json:"relocate_system_to_user"`
 	RawRequestResponseMode   string                        `gorm:"type:varchar(32)" json:"raw_request_response_mode,omitempty"` // "all" (default when empty) or "errors_only"
 	SafeguardsClassifier     *schemas.SafeguardsClassifier `gorm:"type:text;serializer:json" json:"safeguards_classifier,omitempty"`
 	CreatedAt                time.Time                     `gorm:"index;not null" json:"created_at"`

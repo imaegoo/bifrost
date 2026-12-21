@@ -140,10 +140,28 @@ func (p *CompatPlugin) PreLLMHook(ctx *schemas.BifrostContext, req *schemas.Bifr
 	azureDeepseekOverride, azureDeepseekOverrideEnabled := ctx.Value(schemas.BifrostContextKeyCompatAzureDeepseek).(bool)
 	reasoningOnlyOverride, reasoningOnlyOverrideEnabled := ctx.Value(schemas.BifrostContextKeyCompatForceReasoningOnlyToResponses).(bool)
 	decisionToResponsesOverride, decisionToResponsesOverrideEnabled := ctx.Value(schemas.BifrostContextKeyCompatConvertDecisionToResponses).(bool)
+	// Per-provider flag from the serving provider's config (written by core on every attempt).
+	relocateSystemToUser, _ := ctx.Value(schemas.BifrostContextKeyRelocateSystemToUser).(bool)
 
 	modifiedReq := req
-	if (shouldDropParamsOverrideEnabled && shouldDropParamsOverride) || (shouldConvertParamsOverrideEnabled && shouldConvertParamsOverride) || p.config.ShouldConvertParams || p.config.ShouldDropParams {
+	if (shouldDropParamsOverrideEnabled && shouldDropParamsOverride) || (shouldConvertParamsOverrideEnabled && shouldConvertParamsOverride) || p.config.ShouldConvertParams || p.config.ShouldDropParams || relocateSystemToUser {
 		modifiedReq = cloneBifrostReq(req)
+	}
+
+	// Relocate leading system/developer messages into the first user turn. The
+	// clone above gives the request struct its own copy; relocate* return a fresh
+	// Input slice and never mutate the caller's messages.
+	if relocateSystemToUser {
+		switch modifiedReq.RequestType {
+		case schemas.ChatCompletionRequest, schemas.ChatCompletionStreamRequest:
+			if modifiedReq.ChatRequest != nil {
+				modifiedReq.ChatRequest.Input = relocateChatSystem(modifiedReq.ChatRequest.Input)
+			}
+		case schemas.ResponsesRequest, schemas.ResponsesStreamRequest:
+			if modifiedReq.ResponsesRequest != nil {
+				modifiedReq.ResponsesRequest.Input = relocateResponsesSystem(modifiedReq.ResponsesRequest.Input)
+			}
+		}
 	}
 
 	// Text completion → chat conversion
@@ -334,4 +352,143 @@ func (p *CompatPlugin) markReasoningWithToolsForResponses(ctx *schemas.BifrostCo
 	}
 	ctx.SetValue(schemas.BifrostContextKeyChangeRequestType, schemas.ResponsesRequest)
 	ctx.Log(schemas.LogLevelInfo, fmt.Sprintf("model %s (%s) does not support reasoning with tool calls on %s, converting request to %s", model, provider, schemas.ChatCompletionRequest, schemas.ResponsesRequest))
+}
+
+// systemReminderTag wraps relocated instructions so the model reads them as
+// directives rather than user speech. Matches the convention Claude Code uses.
+const systemReminderTag = "system-reminder"
+
+// relocateChatSystem moves the leading run of system/developer chat messages into
+// the first user message, wrapped in a <system-reminder> tag, and drops them from
+// Input. The first non-system turn must be a user message; if it is assistant or
+// tool the input is returned unchanged. Only messages before the first
+// conversational turn are touched: later system messages are mid-conversation
+// injections the provider handles natively. The input slice is never mutated.
+func relocateChatSystem(input []schemas.ChatMessage) []schemas.ChatMessage {
+	firstConv := -1
+	var texts []string
+	for i := range input {
+		if input[i].Role == schemas.ChatMessageRoleSystem || input[i].Role == schemas.ChatMessageRoleDeveloper {
+			if t := chatMessageText(&input[i]); t != "" {
+				texts = append(texts, t)
+			}
+			continue
+		}
+		firstConv = i
+		break
+	}
+	if len(texts) == 0 || firstConv < 0 || input[firstConv].Role != schemas.ChatMessageRoleUser {
+		return input
+	}
+
+	out := make([]schemas.ChatMessage, 0, len(input)-firstConv)
+	out = append(out, input[firstConv:]...)
+	out[0].Content = prependChatText(out[0].Content, wrapSystemReminder(texts))
+	return out
+}
+
+func chatMessageText(m *schemas.ChatMessage) string {
+	if m.Content == nil {
+		return ""
+	}
+	if m.Content.ContentStr != nil {
+		return *m.Content.ContentStr
+	}
+	var sb strings.Builder
+	for _, b := range m.Content.ContentBlocks {
+		if b.Type == schemas.ChatContentBlockTypeText && b.Text != nil {
+			sb.WriteString(*b.Text)
+			sb.WriteByte('\n')
+		}
+	}
+	return strings.TrimSuffix(sb.String(), "\n")
+}
+
+func prependChatText(c *schemas.ChatMessageContent, text string) *schemas.ChatMessageContent {
+	switch {
+	case c == nil || c.ContentStr == nil && c.ContentBlocks == nil:
+		return &schemas.ChatMessageContent{ContentStr: &text}
+	case c.ContentStr != nil:
+		merged := text + "\n\n" + *c.ContentStr
+		return &schemas.ChatMessageContent{ContentStr: &merged}
+	default:
+		// Keep images/files in the original content: prepend a text block.
+		blocks := make([]schemas.ChatContentBlock, 0, len(c.ContentBlocks)+1)
+		blocks = append(blocks, schemas.ChatContentBlock{Type: schemas.ChatContentBlockTypeText, Text: &text})
+		blocks = append(blocks, c.ContentBlocks...)
+		return &schemas.ChatMessageContent{ContentBlocks: blocks}
+	}
+}
+
+// relocateResponsesSystem is relocateChatSystem for the Responses API. Only items
+// of type "message" (Type nil is treated as message) carry a role; function_call,
+// reasoning and other item types are never touched.
+func relocateResponsesSystem(input []schemas.ResponsesMessage) []schemas.ResponsesMessage {
+	firstConv := -1
+	var texts []string
+	for i := range input {
+		if input[i].Type != nil && *input[i].Type != schemas.ResponsesMessageTypeMessage {
+			return input
+		}
+		role := responsesRole(&input[i])
+		if role == schemas.ResponsesInputMessageRoleSystem || role == schemas.ResponsesInputMessageRoleDeveloper {
+			if t := responsesMessageText(&input[i]); t != "" {
+				texts = append(texts, t)
+			}
+			continue
+		}
+		firstConv = i
+		break
+	}
+	if len(texts) == 0 || firstConv < 0 || responsesRole(&input[firstConv]) != schemas.ResponsesInputMessageRoleUser {
+		return input
+	}
+
+	out := make([]schemas.ResponsesMessage, len(input)-firstConv)
+	copy(out, input[firstConv:])
+	out[0].Content = prependResponsesText(out[0].Content, wrapSystemReminder(texts))
+	return out
+}
+
+func responsesRole(m *schemas.ResponsesMessage) schemas.ResponsesMessageRoleType {
+	if m.Role == nil {
+		return ""
+	}
+	return *m.Role
+}
+
+func responsesMessageText(m *schemas.ResponsesMessage) string {
+	if m.Content == nil {
+		return ""
+	}
+	if m.Content.ContentStr != nil {
+		return *m.Content.ContentStr
+	}
+	var sb strings.Builder
+	for _, b := range m.Content.ContentBlocks {
+		if b.Type == schemas.ResponsesInputMessageContentBlockTypeText && b.Text != nil {
+			sb.WriteString(*b.Text)
+			sb.WriteByte('\n')
+		}
+	}
+	return strings.TrimSuffix(sb.String(), "\n")
+}
+
+func prependResponsesText(c *schemas.ResponsesMessageContent, text string) *schemas.ResponsesMessageContent {
+	switch {
+	case c == nil || c.ContentStr == nil && c.ContentBlocks == nil:
+		return &schemas.ResponsesMessageContent{ContentStr: &text}
+	case c.ContentStr != nil:
+		merged := text + "\n\n" + *c.ContentStr
+		return &schemas.ResponsesMessageContent{ContentStr: &merged}
+	default:
+		blocks := make([]schemas.ResponsesMessageContentBlock, 0, len(c.ContentBlocks)+1)
+		blocks = append(blocks, schemas.ResponsesMessageContentBlock{Type: schemas.ResponsesInputMessageContentBlockTypeText, Text: &text})
+		blocks = append(blocks, c.ContentBlocks...)
+		return &schemas.ResponsesMessageContent{ContentBlocks: blocks}
+	}
+}
+
+func wrapSystemReminder(texts []string) string {
+	return "<" + systemReminderTag + ">\n" + strings.Join(texts, "\n\n") + "\n</" + systemReminderTag + ">"
 }

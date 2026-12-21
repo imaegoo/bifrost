@@ -148,7 +148,9 @@
 			"rawMode": "Anwenden auf",
 			"rawModeHelp": "Legt fest, ob die obigen Einstellungen für unverarbeitete Anfragen/Antworten für jede Anfrage gelten oder nur für Anfragen, die den Anbieter erreicht haben und fehlgeschlagen sind.",
 			"rawModeAll": "Alle Anfragen",
-			"rawModeErrorsOnly": "Nur fehlgeschlagene Anfragen"
+			"rawModeErrorsOnly": "Nur fehlgeschlagene Anfragen",
+			"relocateSystemToUser": "System-Prompts in erste Benutzernachricht verschieben",
+			"relocateSystemToUserHelp": "Verschiebt führende system/developer-Nachrichten, verpackt in einen <system-reminder>-Tag, in den ersten Benutzer-Turn. Für Anbieter, die System-Prompts von Drittanbieter-Agents ablehnen. Tool-Definitionen bleiben unverändert."
 		},
 		"openaiConfig": "OpenAI-Konfiguration",
 		"network": {
