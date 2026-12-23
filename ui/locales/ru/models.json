@@ -150,7 +150,9 @@
 			"rawModeAll": "Все запросы",
 			"rawModeErrorsOnly": "Только неудачные запросы",
 			"relocateSystemToUser": "Переносить системные промпты в первое сообщение пользователя",
-			"relocateSystemToUserHelp": "Переносит начальные сообщения system/developer, обёрнутые в тег <system-reminder>, в первый ход пользователя. Для провайдеров, отклоняющих системные промпты сторонних агентов. Определения инструментов не изменяются."
+			"relocateSystemToUserHelp": "Переносит начальные сообщения system/developer, обёрнутые в тег <system-reminder>, в первый ход пользователя. Для провайдеров, отклоняющих системные промпты сторонних агентов. Определения инструментов не изменяются.",
+			"sendCommandCodeSessionId": "Отправлять заголовок CommandCode-Session-Id",
+			"sendCommandCodeSessionIdHelp": "Добавляет заголовок CommandCode-Session-Id в запросы chat/responses: ID сессии запроса (или UTC-дата) с префиксом — ID виртуального ключа. Требуется кастомным провайдером Command Code."
 		},
 		"openaiConfig": "Конфигурация OpenAI",
 		"network": {

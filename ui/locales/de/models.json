@@ -150,7 +150,9 @@
 			"rawModeAll": "Alle Anfragen",
 			"rawModeErrorsOnly": "Nur fehlgeschlagene Anfragen",
 			"relocateSystemToUser": "System-Prompts in erste Benutzernachricht verschieben",
-			"relocateSystemToUserHelp": "Verschiebt führende system/developer-Nachrichten, verpackt in einen <system-reminder>-Tag, in den ersten Benutzer-Turn. Für Anbieter, die System-Prompts von Drittanbieter-Agents ablehnen. Tool-Definitionen bleiben unverändert."
+			"relocateSystemToUserHelp": "Verschiebt führende system/developer-Nachrichten, verpackt in einen <system-reminder>-Tag, in den ersten Benutzer-Turn. Für Anbieter, die System-Prompts von Drittanbieter-Agents ablehnen. Tool-Definitionen bleiben unverändert.",
+			"sendCommandCodeSessionId": "CommandCode-Session-Id-Header senden",
+			"sendCommandCodeSessionIdHelp": "Hängt chat/responses-Anfragen einen CommandCode-Session-Id-Header an: die Sitzungs-ID der Anfrage (sonst das UTC-Datum), mit der Virtual-Key-ID als Präfix. Wird vom Custom-Provider von Command Code verlangt."
 		},
 		"openaiConfig": "OpenAI-Konfiguration",
 		"network": {

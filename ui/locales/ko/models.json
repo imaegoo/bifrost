@@ -150,7 +150,9 @@
 			"rawModeAll": "모든 요청",
 			"rawModeErrorsOnly": "실패한 요청만",
 			"relocateSystemToUser": "시스템 프롬프트를 첫 사용자 메시지로 이동",
-			"relocateSystemToUserHelp": "처음의 system/developer 메시지를 <system-reminder> 태그로 감싸 첫 사용자 턴에 병합해요. 서드파티 에이전트의 시스템 프롬프트를 거부하는 공급자용이에요. 도구 정의는 변경되지 않아요."
+			"relocateSystemToUserHelp": "처음의 system/developer 메시지를 <system-reminder> 태그로 감싸 첫 사용자 턴에 병합해요. 서드파티 에이전트의 시스템 프롬프트를 거부하는 공급자용이에요. 도구 정의는 변경되지 않아요.",
+			"sendCommandCodeSessionId": "CommandCode-Session-Id 헤더 전송",
+			"sendCommandCodeSessionIdHelp": "chat/responses 요청에 CommandCode-Session-Id 헤더를 붙여요. 요청의 세션 ID(없으면 UTC 날짜) 앞에 가상 키 ID를 접두해요. Command Code 커스텀 공급자에서 필수예요."
 		},
 		"openaiConfig": "OpenAI 구성",
 		"network": {

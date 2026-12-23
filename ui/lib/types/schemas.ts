@@ -1893,6 +1893,7 @@ export const debuggingFormSchema = z.object({
 	store_raw_request_response: z.boolean(),
 	raw_request_response_mode: z.enum(["all", "errors_only"]),
 	relocate_system_to_user: z.boolean(),
+	send_commandcode_session_id: z.boolean(),
 });
 
 export type DebuggingFormSchema = z.infer<typeof debuggingFormSchema>;

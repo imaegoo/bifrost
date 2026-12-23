@@ -360,6 +360,7 @@ var configstoreMigrationSteps = []migrationStep{
 	{IDs: []string{"add_bedrock_assume_role_columns"}, run: migrationAddBedrockAssumeRoleColumns},
 	{IDs: []string{"add_store_raw_request_response_column"}, run: migrationAddStoreRawRequestResponseColumn},
 	{IDs: []string{"add_provider_relocate_system_to_user_column"}, run: migrationAddProviderRelocateSystemToUserColumn},
+	{IDs: []string{"add_provider_send_commandcode_session_id_column"}, run: migrationAddProviderSendCommandCodeSessionColumn},
 	{IDs: []string{"add_pricing_refactor_columns"}, run: migrationAddPricingRefactorColumns},
 	{IDs: []string{"rename_truncated_pricing_column"}, run: migrationRenameTruncatedPricingColumn},
 	{IDs: []string{"add_image_quality_pricing_columns"}, run: migrationAddImageQualityPricingColumns},
@@ -1889,6 +1890,30 @@ func migrationAddProviderRelocateSystemToUserColumn(ctx context.Context, db *gor
 		Rollback: func(tx *gorm.DB) error {
 			tx = tx.WithContext(ctx)
 			return dropColumnIfExists(tx, logger, &tables.TableProvider{}, "relocate_system_to_user")
+		},
+	}})
+	if err := m.Migrate(); err != nil {
+		return fmt.Errorf("error running %s migration: %s", migrationName, err.Error())
+	}
+	return nil
+}
+
+// migrationAddProviderSendCommandCodeSessionColumn adds send_commandcode_session_id to the
+// providers table. The column defaults to false and GenerateConfigHash only changes when
+// it is true, so existing rows keep their config_hash and no backfill is needed.
+func migrationAddProviderSendCommandCodeSessionColumn(ctx context.Context, db *gorm.DB, logger schemas.Logger) error {
+	migrationName := "add_provider_send_commandcode_session_id_column"
+	logger.Info("[configstore] starting migration %s", migrationName)
+	defer logger.Info("[configstore] finished migration %s", migrationName)
+	m := migrator.New(db, migrator.DefaultOptions, []*migrator.Migration{{
+		ID: migrationName,
+		Migrate: func(tx *gorm.DB) error {
+			tx = tx.WithContext(ctx)
+			return addColumnIfNotExists(tx, logger, &tables.TableProvider{}, "SendCommandCodeSession")
+		},
+		Rollback: func(tx *gorm.DB) error {
+			tx = tx.WithContext(ctx)
+			return dropColumnIfExists(tx, logger, &tables.TableProvider{}, "send_commandcode_session_id")
 		},
 	}})
 	if err := m.Migrate(); err != nil {

@@ -66,6 +66,7 @@ var reservedKeys = map[BifrostContextKey]struct{}{
 	BifrostContextKeyProviderProxyConfig:     {},
 	BifrostContextKeyMCPInboundBearer:        {},
 	BifrostContextKeyOpencodeSession:         {},
+	BifrostContextKeyCommandCodeSession:      {},
 	BifrostContextKeyAuthCredential:          {},
 	BifrostContextKeyMCPAgentServedRoute:     {},
 	BifrostContextKeyMCPInstructionsText:     {},
@@ -674,6 +675,19 @@ func (bc *BifrostContext) getOrStoreReservedValue(key BifrostContextKey, supplie
 // OpenCode provider - DO NOT CALL THIS MANUALLY).
 func (bc *BifrostContext) GetOrStoreOpencodeSession(supplier func() string) string {
 	value, _ := bc.getOrStoreReservedValue(BifrostContextKeyOpencodeSession, func() any {
+		return supplier()
+	}).(string)
+	return value
+}
+
+// GetOrStoreCommandCodeSession returns the request's resolved
+// CommandCode-Session-Id value, calling supplier and caching its result under
+// the reserved BifrostContextKeyCommandCodeSession on the first call. The write
+// bypasses blockRestrictedWrites so a value resolved during a streaming
+// post-hook still lands and retries see the same session. Bifrost-internal
+// (called by the OpenAI provider - DO NOT CALL THIS MANUALLY).
+func (bc *BifrostContext) GetOrStoreCommandCodeSession(supplier func() string) string {
+	value, _ := bc.getOrStoreReservedValue(BifrostContextKeyCommandCodeSession, func() any {
 		return supplier()
 	}).(string)
 	return value

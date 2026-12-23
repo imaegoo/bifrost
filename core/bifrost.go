@@ -6615,9 +6615,11 @@ func (bifrost *Bifrost) handleStreamRequest(ctx *schemas.BifrostContext, req *sc
 func (bifrost *Bifrost) applyProviderPreHookSignals(ctx *schemas.BifrostContext, provider schemas.ModelProvider) {
 	if cfg, err := bifrost.account.GetConfigForProvider(provider); err == nil && cfg != nil {
 		ctx.SetValue(schemas.BifrostContextKeyRelocateSystemToUser, cfg.RelocateSystemToUser)
+		ctx.SetValue(schemas.BifrostContextKeySendCommandCodeSession, cfg.SendCommandCodeSession)
 		return
 	}
 	ctx.SetValue(schemas.BifrostContextKeyRelocateSystemToUser, false)
+	ctx.SetValue(schemas.BifrostContextKeySendCommandCodeSession, false)
 }
 
 // tryRequest is a generic function that handles common request processing logic

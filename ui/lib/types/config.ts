@@ -717,6 +717,7 @@ export interface ModelProviderConfig {
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
 	relocate_system_to_user?: boolean;
+	send_commandcode_session_id?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;
@@ -753,6 +754,7 @@ export interface AddProviderRequest {
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
 	relocate_system_to_user?: boolean;
+	send_commandcode_session_id?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;
@@ -773,6 +775,7 @@ export interface UpdateProviderRequest {
 	proxy_config?: ProxyConfig;
 	send_back_raw_request?: boolean;
 	relocate_system_to_user?: boolean;
+	send_commandcode_session_id?: boolean;
 	send_back_raw_response?: boolean;
 	store_raw_request_response?: boolean;
 	ignore_provider_cost?: boolean;

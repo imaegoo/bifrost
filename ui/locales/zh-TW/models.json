@@ -150,7 +150,9 @@
 			"rawModeAll": "所有請求",
 			"rawModeErrorsOnly": "僅失敗的請求",
 			"relocateSystemToUser": "將系統提示詞搬移到首條使用者訊息",
-			"relocateSystemToUserHelp": "把開頭的 system/developer 訊息用 <system-reminder> 標籤包裹後合併進首條使用者訊息，適用於會拒絕第三方 Agent 系統提示詞的供應商。工具定義不受影響。"
+			"relocateSystemToUserHelp": "把開頭的 system/developer 訊息用 <system-reminder> 標籤包裹後合併進首條使用者訊息，適用於會拒絕第三方 Agent 系統提示詞的供應商。工具定義不受影響。",
+			"sendCommandCodeSessionId": "傳送 CommandCode-Session-Id 請求標頭",
+			"sendCommandCodeSessionIdHelp": "為 chat/responses 請求附上 CommandCode-Session-Id 請求標頭：取請求的工作階段 ID（沒有則用 UTC 日期），並以虛擬金鑰 ID 作前綴。Command Code 自訂供應商要求此標頭。"
 		},
 		"openaiConfig": "OpenAI 配置",
 		"network": {

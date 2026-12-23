@@ -150,7 +150,9 @@
 			"rawModeAll": "所有请求",
 			"rawModeErrorsOnly": "仅失败的请求",
 			"relocateSystemToUser": "将系统提示词搬移到首条用户消息",
-			"relocateSystemToUserHelp": "把开头的 system/developer 消息用 <system-reminder> 标签包裹后合并进首条用户消息，适用于会拒绝第三方 Agent 系统提示词的供应商。工具定义不受影响。"
+			"relocateSystemToUserHelp": "把开头的 system/developer 消息用 <system-reminder> 标签包裹后合并进首条用户消息，适用于会拒绝第三方 Agent 系统提示词的供应商。工具定义不受影响。",
+			"sendCommandCodeSessionId": "发送 CommandCode-Session-Id 请求头",
+			"sendCommandCodeSessionIdHelp": "给 chat/responses 请求附带 CommandCode-Session-Id 请求头：取请求的会话 ID（没有则用 UTC 日期），并以虚拟密钥 ID 作前缀。Command Code 自定义供应商要求此请求头。"
 		},
 		"openaiConfig": "OpenAI 配置",
 		"network": {

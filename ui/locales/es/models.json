@@ -150,7 +150,9 @@
 			"rawModeAll": "Todas las solicitudes",
 			"rawModeErrorsOnly": "Solo solicitudes fallidas",
 			"relocateSystemToUser": "Mover los prompts del sistema al primer mensaje del usuario",
-			"relocateSystemToUserHelp": "Mueve los mensajes system/developer iniciales, envueltos en una etiqueta <system-reminder>, al primer turno del usuario. Para proveedores que rechazan prompts de sistema de agentes de terceros. Las definiciones de herramientas no cambian."
+			"relocateSystemToUserHelp": "Mueve los mensajes system/developer iniciales, envueltos en una etiqueta <system-reminder>, al primer turno del usuario. Para proveedores que rechazan prompts de sistema de agentes de terceros. Las definiciones de herramientas no cambian.",
+			"sendCommandCodeSessionId": "Enviar cabecera CommandCode-Session-Id",
+			"sendCommandCodeSessionIdHelp": "Añade una cabecera CommandCode-Session-Id a las solicitudes chat/responses: el ID de sesión de la solicitud (o la fecha UTC), con el ID de la clave virtual como prefijo. Requerido por el proveedor personalizado de Command Code."
 		},
 		"openaiConfig": "Configuración OpenAI",
 		"network": {

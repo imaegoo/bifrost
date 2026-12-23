@@ -150,7 +150,9 @@
 			"rawModeAll": "すべてのリクエスト",
 			"rawModeErrorsOnly": "失敗したリクエストのみ",
 			"relocateSystemToUser": "システムプロンプトを最初のユーザーメッセージへ移動",
-			"relocateSystemToUserHelp": "先頭の system/developer メッセージを <system-reminder> タグで包んで最初のユーザーターンに統合します。サードパーティ製エージェントのシステムプロンプトを拒否するプロバイダー向け。ツール定義は変更されません。"
+			"relocateSystemToUserHelp": "先頭の system/developer メッセージを <system-reminder> タグで包んで最初のユーザーターンに統合します。サードパーティ製エージェントのシステムプロンプトを拒否するプロバイダー向け。ツール定義は変更されません。",
+			"sendCommandCodeSessionId": "CommandCode-Session-Id ヘッダーを送信",
+			"sendCommandCodeSessionIdHelp": "chat/responses リクエストに CommandCode-Session-Id ヘッダーを付けます。リクエストのセッション ID（なければ UTC 日付）の先頭に仮想キー ID を付します。Command Code のカスタムプロバイダーで必須です。"
 		},
 		"openaiConfig": "OpenAI 設定",
 		"network": {

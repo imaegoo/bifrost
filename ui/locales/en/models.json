@@ -150,7 +150,9 @@
 			"rawModeAll": "All requests",
 			"rawModeErrorsOnly": "Failed requests only",
 			"relocateSystemToUser": "Relocate system prompts into first user message",
-			"relocateSystemToUserHelp": "Move leading system/developer messages, wrapped in a <system-reminder> tag, into the first user turn. For providers that reject third-party agent system prompts. Tool definitions are untouched."
+			"relocateSystemToUserHelp": "Move leading system/developer messages, wrapped in a <system-reminder> tag, into the first user turn. For providers that reject third-party agent system prompts. Tool definitions are untouched.",
+			"sendCommandCodeSessionId": "Send CommandCode-Session-Id header",
+			"sendCommandCodeSessionIdHelp": "Attach a CommandCode-Session-Id header to chat/responses requests: the request's session ID (or the UTC date), prefixed with the virtual key ID. Required by Command Code's custom provider."
 		},
 		"openaiConfig": "OpenAI Config",
 		"network": {
